@@ -1,14 +1,35 @@
 # antrophic-claude-code
 
-## MCP servers
+## Robinhood Agentic Trading (MCP)
 
-`.mcp.json` registers `robinhood-trading`, an HTTP MCP server for Robinhood trading automation.
+`.mcp.json` registers `robinhood-trading`, Robinhood's official Trading MCP
+server, as a project-scoped MCP server for Claude Code.
 
-Before using it, set the `ROBINHOOD_API_KEY` environment variable to your Robinhood API key. Copy `.env.example` to `.env` (already gitignored) and fill in your key, or export it directly in your shell:
+### Connecting
 
-```sh
-cp .env.example .env
-# edit .env and set ROBINHOOD_API_KEY=<your-real-key>
+No API key or manual setup is required beyond this config. In Claude Code,
+inside this repo, run:
+
+```
+/mcp
 ```
 
-Then run `/mcp` in Claude Code to connect. Never commit the key itself to this repo.
+Select `robinhood-trading` and complete the browser OAuth flow, then approve
+the session from the Robinhood app (2FA). This links a dedicated **Robinhood
+Agentic account** — separate from your main brokerage account — that Claude
+can view and trade in. Your primary account is never touched.
+
+### What the agent can do
+
+Once connected, the available tools cover both equities and options:
+portfolio and position lookups, live quotes and options chains, watchlists,
+market scans, and placing/managing equity and single-leg option orders.
+
+### Safety notes
+
+- Fund the Agentic account with only the amount you want an AI agent to be
+  able to trade with.
+- The OAuth session can be revoked at any time from the Robinhood app or via
+  `/mcp` in Claude Code.
+- Nothing in this repo stores credentials — authentication lives entirely in
+  Robinhood's OAuth session, not in this repo or your shell environment.
